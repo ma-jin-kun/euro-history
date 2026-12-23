@@ -117,4 +117,9 @@ export const SCENES=[
  rules:[[[...PIC,...ART],'hdf'],[NOR,'nor'],[ILE,'idf'],[[...CHA,...LOR,...MOS,...ALS],'ges'],[BRE.filter(x=>!x.includes('Loire')),'bre'],[[...F('Loire-Atlantique,Vendée'),...ANJ,...MAI],'pdl'],[[...BLO,...LOI,...TOU,...CHER,...INDRE],'cvl'],[[...BOU,...FC,...BEL],'bfc'],[[...LIM,...PER,...F('Vienne,Deux-Sèvres,Charente,Charente-Maritime,Gironde,Landes,Pyrénées-Atlantiques,Lot-et-Garonne')],'naq'],[[...AUV,...ALL,...RHO,...FOR,...AIN,...SAV,...ARD,...F('Isère,Drôme')],'ara'],[[...PRO,...VAU,...NIC,...F('Hautes-Alpes')],'pac'],[COR,'cor'],['FR:','occ']]},
 ];
 export const PRESENT=[['フランス',2.4,46.6],['スペイン',-1.6,42.0],['イタリア',9.0,45.2],['ドイツ',9.0,50.0],['スイス',8.2,46.8],['ベルギー',4.6,50.6],['オランダ',5.6,52.1],['イギリス',-1.0,51.5]];
+export const FINE=['FR','DE','BE','NL','CH','IT','ES','PL','AT'];
+export const DATA=[-26,32,34,60];
+// ライン川の西岸と、ニーダーザクセンの北部を分ける
+export const CUT=[['DE:Nordrhein-Westfalen',[[5.5,50.2],[7.22,50.2],[7.22,50.65],[6.96,50.95],[6.77,51.22],[6.72,51.45],[6.6,51.65],[6.24,51.84],[5.5,51.95]],'DE:nw_l'],
+ ['DE:Niedersachsen',[[5,52.55],[10,52.55],[10,55],[5,55]],'DE:nis_n']];
 export const VIEW=[-5.6,41.2,10.4,51.9];
