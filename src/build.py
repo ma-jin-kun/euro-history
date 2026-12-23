@@ -9,7 +9,7 @@ i0=next(i for i,l in enumerate(L) if '#europe-page{' in l)
 css='\n'.join(L[i0:ix('/* ===== バルカン史ページ')])+css
 html='\n'.join(L[ix('<section id="europe-page"'):ix('<section id="slide"')])
 js='\n'.join(L[ix('// ===== ヨーロッパ全体ページ'):ix("document.getElementById('fs')")])
-MADE=['france','germany','central']
+MADE=['france','germany','central','italy']
 plan=json.load(open(HERE+'/plan.json',encoding='utf8'))
 def cut(s,a,b='',n=1):
     assert a in s,a; return s.replace(a,b)
@@ -38,6 +38,9 @@ js=js.replace('__REG__',reg)
 a="const big=e.m.length>9?15:e.m.length>5?17:19; mline(hLab,e.m,e.lp.x,e.lp.y,'h-lab',big); });"
 js=cut(js,"  s.ents.forEach(e=>{ if(!e.lp||!e.m)return;","  const lk=Math.min(1.45,Math.max(1,620/(hSvg.clientWidth||620)));\n  s.ents.forEach(e=>{ if(!e.lp||!e.m)return;")
 js=cut(js,a,"const wk=(s.wk||1)*lk,big=(e.m.length>9?15:e.m.length>5?17:19)*wk; mline(hLab,e.m,e.lp.x,e.lp.y,'h-lab',big); });\n  (s.labels||[]).forEach(l=>mline(hLab,l.t,l.x,l.y,'h-lab',15*(s.wk||1)*lk));\n  (s.dots||[]).forEach(l=>{const k=(s.wk||1)*lk,fs=14*k,d=l.p||'r';hel('circle',{cx:l.x,cy:l.y,r:3.6*k,class:'h-dot'},hLab);const t=mline(hLab,l.t,l.x+(d==='r'?7*k:d==='l'?-7*k:0),l.y+(d==='t'?-12*k:d==='b'?13*k:0),'h-lab h-city',fs);t.style.textAnchor=d==='r'?'start':d==='l'?'end':'middle';});\n  if(HD.vb&&!HD.plan)hSvg.setAttribute('viewBox',s.vb||HD.vb);")
+js=cut(js,"hMesh=hel('path',{class:'h-mesh'});","hSub=hel('path',{class:'h-sub'}); hMesh=hel('path',{class:'h-mesh'});")
+js=cut(js,"const HNEU=","let hSub;\nconst HNEU=")
+js=cut(js,"hMesh.setAttribute('d',s.mesh||'');","hMesh.setAttribute('d',s.mesh||''); hSub.setAttribute('d',s.sub||'');")
 js=cut(js,"hel('rect',{x:-50,y:-50","hel('rect',{x:-900,y:-900")
 used={k:v for k,v in D['flags'].items()}
 out=src.replace('/*CSS*/',css).replace('<!--PAGES-->',html).replace('/*FLAGS*/',json.dumps(used,ensure_ascii=False)).replace('/*JS*/',js)

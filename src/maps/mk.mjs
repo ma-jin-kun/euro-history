@@ -3,6 +3,7 @@
 //   VIEW [西,南,東,北]  ふだんの表示範囲 / WIDE scene.wide のときの範囲 / DATA 使う地物の範囲
 //   FINE  州・県まで分ける国(iso2) / UNIT(国,名前,地方,経度,緯度) 単位の名前を自分で決める(undefined なら既定)
 //   CUT   [[単位, 多角形, 新しい単位], ...] 州の途中で分けるとき / SCENES 場面 / PRESENT いまの国名
+//   scene.sub 単位の名前 → まとまりの名前(まとまりの境に細い線を引く)
 //   SIMPLE 線の細かさ / ISLE 残す島の大きさ
 import fs from 'fs';import * as d3 from 'd3-geo';import {topology} from 'topojson-server';import * as tc from 'topojson-client';import * as ts from 'topojson-simplify';import pc from 'polygon-clipping';
 const ed=process.argv[2];const M=await import(`./ed/${ed}.mjs`);
@@ -29,7 +30,7 @@ for(const f of A.features){const p=f.properties;if(!f.geometry)continue;
   }
   feats.push([u,c,polys]);}
 // 市町村まで細かい国は、すき間の点が残らないように1つにまとめる
-for(const u of ['SI','MK','LV']){const L=feats.filter(f=>f[0]===u);if(L.length<2)continue;
+for(const u of ['SI','SI:w','SI:e','MK','LV']){const L=feats.filter(f=>f[0]===u);if(L.length<2)continue;
   const m=pc.union(...L.map(f=>f[2])).map(q=>[q[0],...q.slice(1).filter(r=>Math.abs(d3.geoArea({type:'Polygon',coordinates:[r]})-(d3.geoArea({type:'Polygon',coordinates:[r]})>6?4*Math.PI:0))>1e-6)]);
   feats=[...feats.filter(f=>f[0]!==u),[u,L[0][1],rev(m)]];}
 const whole=feats;
@@ -75,6 +76,6 @@ const out={W,H,vb:`0 0 ${W} ${H}`,units:units.map(gs=>P(tc.merge(topo,gs))),coas
  present:M.PRESENT.map(([t,x,y])=>({t,...xy(x,y)})),
  scenes:M.SCENES.map((s,k)=>{const v=s.view||(s.wide?M.WIDE:null),q=v&&boxOf(v),f=F[k];
   return {chip:s.chip,year:s.year,title:s.title,desc:s.desc,events:s.events,note:s.note||'',...(q?{vb:q.join(' '),wk:+(q[2]/W).toFixed(3)}:{}),labels:(s.labels||[]).map(([t,x,y])=>({t,...xy(x,y)})),dots:(s.dots||[]).map(([t,x,y,p])=>({t,...xy(x,y),...(p?{p}:{})})),
-   ents:s.ents.map(e=>({name:e.name,color:e.color,m:e.at?(e.m||e.name):'',lp:e.at?xy(...e.at):null})),fill:f,mesh:P(tc.mesh(topo,topo.objects.a,(p,q)=>p!==q&&f[uIdx.get(p.properties.u)]!==f[uIdx.get(q.properties.u)]))};})};
+   ents:s.ents.map(e=>({name:e.name,color:e.color,m:e.at?(e.m||e.name):'',lp:e.at?xy(...e.at):null})),fill:f,mesh:P(tc.mesh(topo,topo.objects.a,(p,q)=>p!==q&&f[uIdx.get(p.properties.u)]!==f[uIdx.get(q.properties.u)])),...(s.sub?{sub:P(tc.mesh(topo,topo.objects.a,(p,q)=>p!==q&&s.sub(p.properties.u)!==s.sub(q.properties.u)))}:{})};})};
 fs.mkdirSync('out',{recursive:true});const js=JSON.stringify(out);fs.writeFileSync(`out/${ed}.json`,js);
 console.log(ed,names.length+'単位',Math.round(js.length/1024)+'KB',W+'x'+H,'解説の字数',out.scenes.map(s=>s.desc.length).join(' '));
