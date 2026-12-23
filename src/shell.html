@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ヨーロッパ 歴史地図</title>
+<meta name="claude:search" content="ヨーロッパ8地域の歴史を時代ごとの地図でたどる学習アプリ。地域を選ぶ地図、時代の切りかえ、年表での比較、今のヨーロッパ、地形の画面があります。">
+<style>
+/*CSS*/
+</style>
+<style>
+/* シリーズ共通(euro1989 / euroheritage / eurorail / euroroad)の色と文字 */
+:root{--ink:#1f2226;--ink2:#3a3f46;--muted:#5f656e;--sub:#5f656e;--paper:#f6f3ec;--card:#fffdf9;--line:#ddd5c6;--line2:#ebe5d9;--accent:#c8372d;--accent-d:#9e261e;--sea:#dde9ef;--land:#fffdf8;--border:#b9b3a4;--hd:52px;--r:10px;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;--serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--accent-d)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3;letter-spacing:.02em;word-break:auto-phrase}
+:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+#hd{position:sticky;top:0;z-index:50;height:var(--hd);background:#1f2226;color:#f4efe6;display:flex;align-items:center;gap:12px;padding:0 12px}
+#hd .logo{display:flex;align-items:baseline;gap:6px;text-decoration:none;color:inherit;white-space:nowrap;flex:none;font-family:var(--serif)}
+#hd .logo b{font-size:20px;color:#ff6b5e}#hd .logo span{font-size:15px}
+#nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;height:100%;align-items:center}
+#nav a{flex:none;color:#d9d2c5;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;white-space:nowrap}
+#nav a:hover{background:rgba(255,255,255,.08);color:#fff}#nav a.on{background:#f4efe6;color:#1f2226;font-weight:700}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 50px}
+.view[hidden]{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:26px;align-items:center}
+.hero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.12;margin:0 0 10px}.hero h1 b{color:var(--accent)}
+.hero p{margin:0 0 16px;color:var(--ink2)}
+.two{display:grid;gap:8px}
+.lk2{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 14px;text-decoration:none;color:inherit}
+.lk2:hover,.rc:hover{border-color:var(--accent)}
+.lk2 b{font-family:var(--serif);font-size:17px;display:block}.lk2 span{font-size:13.5px;color:var(--muted)}
+.tmapb{background:var(--sea);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+#rmap{display:block;width:100%;height:auto}
+#rmap .l{fill:var(--land);stroke:#cfc7b6;stroke-width:.8}
+#rmap .r{cursor:pointer}#rmap .r path{stroke:#fffdf8;stroke-width:1.1;transition:opacity .15s}
+#rmap .r:hover path,#rmap .r:focus-visible path{opacity:.72}#rmap .r:focus{outline:none}
+#rmap text{font:700 25px var(--sans);text-anchor:middle;fill:#1f2226;paint-order:stroke;stroke:#fffdf8;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.sec{font-size:22px;margin:26px 0 8px}
+.rcs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;text-decoration:none;color:inherit;display:block}
+.rc h3{margin:0 0 2px;font-size:18px;display:flex;align-items:center;gap:8px}
+.rc h3 i{width:13px;height:13px;border-radius:3px;flex:none}
+.rc p{margin:0;font-size:13.5px;color:var(--muted)}
+.badge{font:700 12px/1 var(--sans);background:#f3e2c4;color:#6b4708;border-radius:99px;padding:4px 8px;margin-left:auto;letter-spacing:0;white-space:nowrap}
+.ser{display:flex;flex-wrap:wrap;gap:8px}.ser a{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 15px;text-decoration:none;color:var(--ink);font-size:14.5px}
+/* 年表 */
+.tb{overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);max-height:calc(100vh - 190px)}
+.tb table{border-collapse:separate;border-spacing:0;width:100%;min-width:1080px;font-size:13.5px;line-height:1.4}
+.tb th,.tb td{border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);padding:7px;vertical-align:top;text-align:left}
+.tb thead th{position:sticky;top:0;background:#efe9dc;z-index:2;font-size:14px}.tb thead small{display:block;font-weight:400;color:var(--muted)}
+.tb tbody th{position:sticky;left:0;background:var(--card);z-index:1;white-space:nowrap;font-family:var(--serif);font-size:15px}
+.tb tbody th i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.tb a{display:grid;grid-template-columns:54px 1fr;text-decoration:none;color:var(--ink);padding:3px 4px;border-radius:5px}.tb a:hover{background:#f4eadf}
+.tb a b{color:var(--accent-d);font-size:13px}.tb .pl a{color:var(--muted)}
+/* 移した画面をシリーズの見た目に合わせる */
+#europe-page,#terrain-page,#hist-page{top:var(--hd);z-index:9;background:var(--paper);font-size:clamp(14px,1.12vw,20px);line-height:1.5}
+.e-side,.t-side,.h-side,.h-top,.h-tl,.e-top,.e-card{background:var(--card)!important}
+.t-top{background:var(--card)}.h-mapw{background:var(--sea)}
+#e-seg button.on,.t-tg button.on{border-color:transparent}
+.h-top{overflow-x:auto;scrollbar-width:none}
+.h-eds{flex:none}.h-eds button.on{background:var(--accent);color:#fff}
+.h-eds button{display:flex;align-items:center;gap:.45em}.h-eds i{width:.7em;height:.7em;border-radius:3px}
+.h-tgs{position:absolute;right:1em;top:.8em;display:flex;gap:.4em}
+.h-ttl{font-size:1.65em;margin:.05em .73em .25em}.h-yr{color:var(--accent)}
+.h-plan{margin:1em 1.2em 0;background:#f3e2c4;color:#6b4708;border-radius:8px;padding:.45em .8em;font-weight:700;font-size:.88em}
+.h-chip.on b{background:var(--accent);border-color:var(--accent)}
+.plan .only-made{display:none}
+@media (max-width:1000px){.rcs{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+ #hd .logo span{display:none}
+ .hero .tmapb{order:-1}.rc{padding:10px 11px}.rc h3{font-size:16px;flex-wrap:wrap}.badge{margin-left:0}
+ #europe-page.open,#terrain-page.open{flex-direction:column}
+ .e-side,.t-side,.h-side{width:100%;min-width:0;border-left:0;border-top:1px solid var(--line)}
+ #europe-page>:first-child,#terrain-page>.t-map{flex:0 0 46%}
+ .e-side,.t-side{flex:1;min-height:0;overflow:auto}#e-list{overflow:visible}
+ .h-main{flex-direction:column}.h-mapw{flex:0 0 46%}.h-side{flex:1;min-height:0}
+ .h-chips{overflow-x:auto;scrollbar-width:none}.h-chips:before{display:none}.h-chip{flex:0 0 58px;min-height:44px;justify-content:center}
+ .h-lg.c3{grid-template-columns:1fr 1fr}.h-note{font-size:11px}
+ .h-eds button{min-height:40px}.e-card{width:min(19em,80%)}
+}
+</style>
+</head>
+<body>
+<header id="hd">
+  <a class="logo" href="#top"><b>ヨーロッパ</b><span>歴史地図</span></a>
+  <nav id="nav" aria-label="画面"><a href="#top">トップ</a><a href="#hist">地域の歴史</a><a href="#table">年表でくらべる</a><a href="#today">今のヨーロッパ</a><a href="#terrain">地形</a></nav>
+</header>
+<main>
+<section class="view" id="v-top">
+  <div class="hero">
+    <div><h1><b>ヨーロッパ</b><br>歴史地図</h1>
+    <p>10の地域の歴史を、時代ごとに色の変わる地図でたどります。地図の色のついたところを押すと、その地域の歴史が開きます。</p>
+    <div class="two"><a class="lk2" href="#table"><b>年表でくらべる</b><span>同じころ、ほかの地域では何が起きていたか</span></a>
+    <a class="lk2" href="#today"><b>今のヨーロッパ</b><span>EU、NATO、ユーロ、シェンゲン圏の国</span></a>
+    <a class="lk2" href="#terrain"><b>ヨーロッパの地形</b><span>山脈、平野、国をまたいで流れる川</span></a></div></div>
+    <div class="tmapb"><svg id="rmap" viewBox="60 130 1130 850" aria-label="地域を選ぶ地図"></svg></div>
+  </div>
+  <h2 class="sec">地域の歴史</h2><div class="rcs" id="rcs"></div>
+  <h2 class="sec">ヨーロッパシリーズ</h2>
+  <div class="ser"><a href="https://ma-jin-kun.github.io/euro1989/">1989 東欧革命</a><a href="https://ma-jin-kun.github.io/euroheritage/">世界遺産と世界ジオパーク</a><a href="https://ma-jin-kun.github.io/eurorail/">高速鉄道</a><a href="https://ma-jin-kun.github.io/euroroad/">高速道路</a></div>
+</section>
+<section class="view" id="v-table" hidden><h1 style="font-size:26px;margin:0 0 2px">年表でくらべる</h1><p style="margin:0 0 10px;color:var(--ink2)">縦に見ると、同じころのほかの地域がわかります。題名を押すと、その時代の地図が開きます。</p><div class="tb" id="tb"></div></section>
+</main>
+<!--PAGES-->
+<script>
+const D={flags:/*FLAGS*/};
+const NS='http://www.w3.org/2000/svg';
+const flagSvg=(k,w,h)=>(D.flags[k]||'').replace(/^<svg[^>]*>/,`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 640 480" preserveAspectRatio="none">`);
+const slide={classList:{contains:()=>false}};
+/*JS*/
+// ===== 画面の切りかえ =====
+const $=s=>document.querySelector(s);
+function hAfter(){const r=REG.find(r=>r.k===hEd);
+  $('#h-plan').style.display=r.plan?'':'none';
+  $('#h-ev').previousElementSibling.style.display=r.plan?'none':'';
+  $('.h-note').textContent=r.plan?'いまの国の地図です。時代ごとの色分けはこれから作ります。':'色分けは、いまの県・州の境界をもとにした「おおよその範囲」です。';
+  document.querySelectorAll('.h-tgs').forEach(e=>e.style.display=r.plan?'none':'');
+  const on=chipsEl.querySelector('.on'); if(on&&chipsEl.scrollWidth>chipsEl.clientWidth)chipsEl.scrollLeft=on.offsetLeft-chipsEl.clientWidth/2+29;
+  try{history.replaceState(null,'',`#hist-${hEd}-${hCur}`);}catch(e){}}
+$('#h-eds').innerHTML=REG.map(r=>`<button type="button" data-ed="${r.k}"><i style="background:${r.c}"></i>${r.tab}</button>`).join('');
+document.querySelectorAll('#h-eds button').forEach(b=>b.onclick=()=>{const y=yearOf(HD.scenes[hCur].chip);hLoad(b.dataset.ed);hShow(nearest(b.dataset.ed,y));b.scrollIntoView({block:'nearest',inline:'center'});});
+(function(){const s=$('#rmap');const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+  E.land.forEach(l=>mk('path',{d:l.d,class:'l'},s));
+  const LP={france:[340,650],italy:[560,742],iberia:[190,775],greece:[805,868],balkan:[765,700],nordic:[610,330],poland:[683,505],germany:[505,535],central:[625,625],ukraine:[925,560]};
+  const gs=REG.map(r=>{const g=mk('g',{class:'r',tabindex:0,role:'link','aria-label':r.name},s);E.land.filter(l=>r.cc.includes(l.k)).forEach(l=>mk('path',{d:l.d,fill:r.c},g));
+    g.onclick=()=>location.hash='#hist-'+r.k+'-0';g.onkeydown=e=>{if(e.key==='Enter')g.onclick();};return r;});
+  gs.forEach(r=>{mk('text',{x:LP[r.k][0],y:LP[r.k][1]},s).textContent=r.tab;});
+})();
+$('#rcs').innerHTML=REG.map(r=>{const sc=HDS[r.k].scenes;return `<a class="rc" href="#hist-${r.k}-0"><h3><i style="background:${r.c}"></i>${r.tab}${r.plan?'<span class="badge">準備中</span>':''}</h3><p>${sc[0].year}から現在まで、${sc.length}の時代</p></a>`;}).join('');
+const PER=[['古代','〜500年',-9999,500],['中世の前半','501〜1000年',501,1000],['中世の後半','1001〜1500年',1001,1500],['近世','1501〜1788年',1501,1788],['近代','1789〜1914年',1789,1914],['2つの大戦','1915〜1945年',1915,1945],['戦後から現在','1946年〜',1946,9999]];
+$('#tb').innerHTML='<table><thead><tr><th>地域</th>'+PER.map(p=>`<th>${p[0]}<small>${p[1]}</small></th>`).join('')+'</tr></thead><tbody>'+REG.map(r=>`<tr class="${r.plan?'pl':''}"><th><i style="background:${r.c}"></i>${r.tab}</th>`+PER.map(p=>'<td>'+HDS[r.k].scenes.map((s,i)=>{const y=yearOf(s.chip);return y>=p[2]&&y<=p[3]?`<a href="#hist-${r.k}-${i}"><b>${s.chip}</b>${s.title}</a>`:'';}).join('')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function route(){const [v,a,b]=(location.hash.slice(1)||'top').split('-');
+  hPage.classList.toggle('open',v==='hist');ePage.classList.toggle('open',v==='today');tPage.classList.toggle('open',v==='terrain');
+  $('#v-table').hidden=v!=='table';$('#v-top').hidden=['table','hist','today','terrain'].includes(v);
+  document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+(v||'top')));
+  const nv=$('#nav'),na=nv.querySelector('.on');if(na)nv.scrollLeft=na.offsetLeft-nv.offsetLeft-30;
+  if(v==='hist'){const k=HDS[a]?a:'france';hLoad(k);hShow(+b||0);const o=$('#h-eds .on');o&&o.scrollIntoView({block:'nearest',inline:'center'});}
+  else window.scrollTo(0,0);}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
