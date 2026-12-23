@@ -9,7 +9,7 @@ i0=next(i for i,l in enumerate(L) if '#europe-page{' in l)
 css='\n'.join(L[i0:ix('/* ===== バルカン史ページ')])+css
 html='\n'.join(L[ix('<section id="europe-page"'):ix('<section id="slide"')])
 js='\n'.join(L[ix('// ===== ヨーロッパ全体ページ'):ix("document.getElementById('fs')")])
-MADE=['france','germany','central','italy']
+MADE=['france','germany','central','italy','iberia']
 plan=json.load(open(HERE+'/plan.json',encoding='utf8'))
 def cut(s,a,b='',n=1):
     assert a in s,a; return s.replace(a,b)
