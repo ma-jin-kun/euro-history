@@ -13,6 +13,6 @@
 2. Natural Earth の `ne_10m_admin_1_states_provinces.geojson` を `src/maps/` に置き、そこで `npm install` と `node mk.mjs <地域>` を実行する。
 3. 公開中の euro2026 の `index.html` を `src/euro2026.html` に置き、`src/build.py` の `MADE` に地域を加えて `python3 src/build.py` を実行する。
 
-ポーランド、ウクライナ、バルカン、北欧・バルトの文章は euro2026 から取りこんでいる。直すときは `src/build.py` の `FIX` に「直す前、直した後」を足す。
+ポーランド、ウクライナ、バルカン、北欧・バルトの文章は euro2026 から取りこんでいる。直すときは euro2026 の `index.html` を直し、`src/euro2026.html` に置き直してから作り直す。
 
 地図データ:Natural Earth(パブリックドメイン)
